@@ -13,13 +13,14 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/capikit/netguard"
 	"io"
 	"net"
 	"net/http"
 	"net/url"
 	"strings"
 	"time"
+
+	"github.com/capikit/netguard"
 )
 
 // ErrNotFound is returned when the daemon answers 404.
@@ -33,14 +34,13 @@ type Client struct {
 }
 
 // New connects to host: "unix:///var/run/docker.sock" (default when empty)
-// or "tcp://host:2375". It is for the server's own docker_host setting; a
-// host that comes from a workspace's connection uses NewGuarded.
+// or "tcp://host:2375". It is for an address that the settings of the program
+// say; one that a person chose uses NewGuarded.
 func New(host string) (*Client, error) { return newClient(host, false) }
 
-// NewGuarded is New for an address a workspace chose (a Docker host
-// connection): a tcp:// daemon is reached through the outbound guard
-// (netguard), so loopback and private addresses need
-// outbound.allow or outbound.allow_private.
+// NewGuarded is New for an address that a person chose: a tcp:// daemon is
+// reached through netguard, so loopback and private addresses need Allow or
+// AllowPrivate of its Config.
 func NewGuarded(host string) (*Client, error) { return newClient(host, true) }
 
 func newClient(host string, guarded bool) (*Client, error) {

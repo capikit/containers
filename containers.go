@@ -424,8 +424,7 @@ func (c *Client) Exec(ctx context.Context, id string, cmd []string, workdir, use
 }
 
 // RunOnce runs a short-lived container: creates it, copies files into it,
-// starts it, waits for it to exit, collects its output and removes it. It is
-// used for jobs and for Code blocks in languages that run in runtime images.
+// starts it, waits for it to exit, collects its output and removes it.
 // Files are copied through the API, so this also works with a remote daemon.
 func (c *Client) RunOnce(ctx context.Context, s ContainerSpec, files map[string][]byte) (ExecResult, error) {
 	id, err := c.CreateContainer(ctx, s)
