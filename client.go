@@ -1,8 +1,8 @@
-// Package docker is a small client for the Docker Engine API, enough for
+// Package containers is a small client for the Docker Engine API, enough for
 // a tool that runs containers on it: containers, images, networks, volumes,
 // exec and logs. It talks HTTP over the daemon's unix socket (or TCP) with
 // the standard library, so the binary needs no Docker SDK.
-package docker
+package containers
 
 import (
 	"bufio"
