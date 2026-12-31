@@ -32,10 +32,15 @@ jobs:
         run: go mod tidy -diff
       # The client is also tried on the real one of the runner.
       - name: An image for the tests
-        run: docker pull -q public.ecr.aws/docker/library/alpine:3
+        # Each registry refuses too many requests at times: the first that answers.
+        run: |
+          for image in alpine:3 public.ecr.aws/docker/library/alpine:3 mirror.gcr.io/library/alpine:3; do
+            docker pull -q "$image" && docker tag "$image" docker-test:alpine && exit 0
+          done
+          exit 1
       - name: Test
         env:
-          DOCKER_TEST_IMAGE: public.ecr.aws/docker/library/alpine:3
+          DOCKER_TEST_IMAGE: docker-test:alpine
         run: go test -coverpkg=./... -coverprofile=cover.out ./...
       - name: Coverage of what changed, and the total
         env:
