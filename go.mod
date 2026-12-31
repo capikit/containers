@@ -1,4 +1,4 @@
-module github.com/capikit/docker
+module github.com/capikit/containers
 
 go 1.27.4
 

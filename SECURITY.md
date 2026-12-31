@@ -2,11 +2,11 @@
 
 ## Reporting a problem
 
-Please do not open a public issue. Use [Report a vulnerability](https://github.com/capikit/docker/security/advisories/new): only the maintainer sees it.
+Please do not open a public issue. Use [Report a vulnerability](https://github.com/capikit/containers/security/advisories/new): only the maintainer sees it.
 
-Tell us the version of docker, or of the tool where you saw it, what happens and how to repeat it. Use made-up data, never real passwords or keys.
+Tell us the version of containers, or of the tool where you saw it, what happens and how to repeat it. Use made-up data, never real passwords or keys.
 
-docker is maintained by one person, so there is no fixed deadline. Security problems come before other work, and you are credited in the release notes if you want to be.
+containers is maintained by one person, so there is no fixed deadline. Security problems come before other work, and you are credited in the release notes if you want to be.
 
 ## Versions that get fixes
 
